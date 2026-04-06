@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "fgldb-dap",
+            "request": "launch",
+            "name": "(4gl) Launch",
+            "program": "${fileDirname}/${fileBasenameNoExtension}",
+            "args": [],
+            "stopAtEntry": true,
+            "externalConsole": false,
+            "cwd": "${fileDirname}"
+        },
+        {
+            "type": "fgldb-dap",
+            "request": "attach",
+            "name": "(4gl) Attach",
+            "processId": "${command:pickProcess}"
+        }
+    ]
+}

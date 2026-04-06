@@ -1,10 +1,10 @@
+#!/bin/bash
 
-
-export GENVER=${1:-501}
+export GENVER=${1:-600}
 if [ -d /opt/Genero ]; then
 	FJSDIR=/opt/Genero
 fi
-if [ -d /opt/Fourjs ]; then
+if [ -d /opt/fourjs ]; then
 	FJSDIR=/opt/fourjs
 fi
 
@@ -17,9 +17,16 @@ DEFPATH=/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/var/lib/snapd/snap/bi
 
 unset PATH
 
-source $FJSDIR/gst$GENVER/envgenero
+export BASE=$PWD
+export FGLIMAGEPATH=$BASE:$BASE/pics:$BASE/pics/gmdi.txt
+export FGLRESOURCEPATH=$BASE/etc
+export FJS_GL_DBGLEV=3
+#export FGLGBCDIR=$(FGLDIR)/web_utilities/gbc/gbc-clean
+export FGLPROFILE=$BASE/etc/fglprofile
+
+#source $FJSDIR/gst$GENVER/envgenero
 source $FJSDIR/fgl$GENVER/envcomp
-source $FJSDIR/gas$GENVER/envas
+#source $FJSDIR/gas$GENVER/envas
 export PATH=$PATH:$DEFPATH
 
 echo "Genero in $FJSDIR FGLSERVER = $FGLSERVER"

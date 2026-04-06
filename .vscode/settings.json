@@ -1,0 +1,6 @@
+{
+    "jira-plugin.workingProject": "",
+    "makefile.configureOnOpen": false,
+    "files.autoSave": "afterDelay",
+    "explorer.excludeGitIgnore": true
+}

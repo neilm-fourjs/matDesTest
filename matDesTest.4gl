@@ -5,6 +5,7 @@ IMPORT os
 
 IMPORT FGL fgldialog
 --IMPORT FGL g2_lib.* -- crashes in GST
+
 IMPORT FGL g2_lib.g2_init
 IMPORT FGL g2_lib.g2_core
 IMPORT FGL g2_lib.g2_about
@@ -34,7 +35,6 @@ TYPE t_icon RECORD
 END RECORD
 DEFINE m_colours DYNAMIC ARRAY OF t_colour
 DEFINE m_icons   DYNAMIC ARRAY OF t_icon
-
 MAIN
 	DEFINE l_rec RECORD
 		fld1    CHAR(10),
@@ -555,7 +555,7 @@ FUNCTION getColours() RETURNS()
 	LET l_file = os.Path.join(base.Application.getProgramDir(),C_COLOURSFILE )
 	IF NOT os.Path.exists(l_file) THEN
 		DISPLAY SFMT("Didn't find '%1'.", l_file)
-		LET l_file =  os.Path.join("../etc", C_COLOURSFILE)
+		LET l_file =  os.Path.join("./etc", C_COLOURSFILE)
 	END IF
 	IF NOT os.Path.exists(l_file) THEN
 		DISPLAY SFMT("Didn't find '%1'.", l_file)

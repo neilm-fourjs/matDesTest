@@ -1,0 +1,46 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "genero-fgl",
+			"label": "4gl: my program build task",
+			"command": "fglcomp",
+			"args": [
+				"-M",
+				"--make",
+				"-Wall",
+				"-Wno-stdsql",
+				"-k",
+				"*.4gl"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$fglcomp"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "fglcomp -M --make -Wall -Wno-stdsql -k *.4gl"
+		},
+		{
+			"type": "genero-fgl",
+			"label": "per: my form build task",
+			"command": "fglform",
+			"args": [
+				"-M",
+				"${file}"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$fglcomp"
+			],
+			"group": "build",
+			"detail": "fglform -M ${file}"
+		}
+	]
+}

@@ -205,7 +205,7 @@ FUNCTION (this dbInfo) g2_connect(l_dbName STRING) RETURNS()
 			LET l_msg = NULL
 		END IF
 		IF sqlca.sqlcode != -329 AND this.type = "ifx" THEN
-			GL_DBGMSG(0, SFMT("LANG: %1 CLIENT_LOCALE: %2 DB_LOCALE: %3", fgl_getEnv("LANG"), fgl_getEnv("CLIENT_LOCALE"), fgl_getEnv("DB_LOCALE")))
+			GL_DBGMSG(0, SFMT("LANG: %1 CLIENT_LOCALE: %2 DB_LOCALE: %3", fgl_getenv("LANG"), fgl_getenv("CLIENT_LOCALE"), fgl_getenv("DB_LOCALE")))
 		END IF
 		IF this.create_db AND sqlca.sqlcode = -6372 AND (this.type = "mdb" OR this.type = "mys") THEN
 			CALL this.g2_mdb_createdb()

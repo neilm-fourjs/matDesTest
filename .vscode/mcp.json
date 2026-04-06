@@ -1,0 +1,10 @@
+{
+	"servers": {
+		"my-mcp-server-66f13195": {
+			"url": "https://service.generointelligence.ai/mcp",
+			"type": "http"
+		}
+
+	},
+	"inputs": []
+}
