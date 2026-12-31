@@ -3,7 +3,10 @@ export BASE=$(PWD)
 export FGLIMAGEPATH=$(BASE):$(BASE)/pics:$(BASE)/pics/gmdi.txt
 export FGLRESOURCEPATH=../etc
 export FJS_GL_DBGLEV=3
-#export FGLGBCDIR=$(FGLDIR)/web_utilities/gbc/gbc-clean
+ifndef GBC
+export GBC=gbc-rl2_ux
+endif
+export FGLGBCDIR=$(FGLDIR)/web_utilities/gbc/$(GBC)
 export FGLPROFILE=$(BASE)/etc/fglprofile
 WC=./webcomponents
 PROG=matDesTest

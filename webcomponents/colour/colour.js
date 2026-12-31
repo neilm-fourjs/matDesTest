@@ -16,7 +16,6 @@ function onICHostReady(version) {
 	gICAPI.redrawRequested = false;
 
 	gICAPI.onData = function(data) {
-;
 		if (data == "") {
 			var props = gICAPI.memorizedProps;
 			gICAPI.memorizedProps = "x";
